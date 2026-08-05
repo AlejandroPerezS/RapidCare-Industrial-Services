@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /ad.html
+Sitemap: https://rapidcare.ca/sitemap.xml

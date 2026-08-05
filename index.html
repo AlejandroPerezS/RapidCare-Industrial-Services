@@ -1,692 +1,193 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RapidCare Industrial Services | Fast. Reliable. Done Right.</title>
-  <meta name="description" content="RapidCare Industrial Services: Built for warehouses, factories, and commercial sites. Concrete repair, industrial painting, facility maintenance, and more.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RapidCare Property Services | Residential, Commercial & Industrial</title>
+  <meta name="description" content="RapidCare provides residential, commercial and industrial repairs, maintenance, painting, concrete work and facility services across the Greater Toronto Area.">
+  <meta name="theme-color" content="#062d5f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <style>
-    /* --- EDIT COLORS HERE --- */
-    :root {
-      /* Change this hex value to easily modify the Navigation Bar and Logo Background  */
-      --nav-bg-color: #002955;
-      
-      /* Premium Light & Deep Blue Corporate Palette */
-      --bg-main: #ffffff;         /* Clean pure white background */
-      --bg-alt: #f8fafc;          /* Subtle light slate gray for section contrast */
-      --text-main: #0f172a;       /* Dark slate text for crisp legibility */
-      --text-muted: #475569;      /* Slate gray for industrial descriptions */
-      --accent-blue: #012a5d;     /* Deep Navy Blue for headings and buttons */
-      --accent-red: #E31837;      /* Vibrant Red matched to logo swoosh */
-      --accent-hover: #ff2a4a;    /* Hover Red state */
-      --border: rgba(0, 0, 0, 0.08); 
-    }
-    
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; color: var(--text-main); background-color: var(--bg-main); line-height: 1.6; scroll-behavior: smooth; }
-    a { text-decoration: none; color: inherit; }
-    img { max-width: 100%; display: block; object-fit: cover; }
-    ul { list-style: none; }
-
-    /* Top Bar */
-    .top-bar {
-      background-color: #0b131f;
-      color: #fff;
-      font-size: 0.875rem;
-      padding: 0.6rem 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .top-bar a { color: #fff; font-weight: 600; transition: color 0.2s; letter-spacing: 0.5px; }
-    .top-bar a:hover { color: var(--accent-red); }
-    .tagline-badge { background: var(--accent-red); color: white; padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: 700; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
-
-    /* Nav Bar - Updated to use the new --nav-bg-color variable */
-    nav {
-      padding: 0.75rem 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--nav-bg-color); 
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-    }
-    .logo-container { display: flex; align-items: center; gap: 0.75rem; }
-    .logo-img { height: 60px; width: auto; object-fit: contain; display: block; }
-    
-    .nav-links { display: flex; gap: 2rem; align-items: center; font-weight: 600; font-size: 0.95rem; }
-    .nav-links a { color: #e2e8f0; transition: color 0.2s; }
-    .nav-links a:hover { color: #ffffff; }
-    
-    .nav-links .quote-btn {
-      background: var(--accent-red);
-      color: #fff;
-      padding: 0.6rem 1.25rem;
-      border-radius: 4px;
-      transition: background 0.2s, transform 0.2s;
-    }
-    .nav-links .quote-btn:hover { background: var(--accent-hover); transform: translateY(-1px); color: #fff; }
-
-    /* Hero  */
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 75vh;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-image {
-      background: linear-gradient(rgba(1, 42, 93, 0.2), rgba(0, 0, 0, 0.6)), 
-                  url('https://forteraglobal.com/wp-content/uploads/2026/04/Camp-Wamp-1536x1023.jpg') center/cover;
-    }
-    .hero-content {
-      padding: 4rem 5%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background: var(--bg-alt);
-    }
-    .hero-content h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -1px; font-weight: 800; color: var(--text-main); text-transform: uppercase; }
-    .hero-content h1 span.blue-text { color: var(--accent-blue); }
-    .hero-content h1 span.red-text { color: var(--accent-red); }
-    .hero-content p { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 500px; font-weight: 500; }
-    .hero-actions { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
-    .btn-primary { background: var(--accent-red); color: #fff; padding: 0.85rem 1.75rem; border-radius: 4px; font-weight: 700; transition: background 0.2s; text-transform: uppercase; letter-spacing: 0.5px; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .phone-link { font-weight: 700; color: var(--text-main); font-size: 1.1rem; }
-    .phone-link span { color: var(--accent-blue); }
-
-    /* Feature Banner */
-    .feature-banner {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: var(--accent-blue);
-      color: #fff;
-      text-align: center;
-      font-weight: 600;
-      padding: 1.5rem 5%;
-      letter-spacing: 0.5px;
-      border-bottom: 4px solid var(--accent-red);
-      text-transform: uppercase;
-      font-size: 0.9rem;
-    }
-    .feature-banner div { padding: 0.5rem; border-right: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
-    .feature-banner div:last-child { border-right: none; }
-
-    /* Common Section Styles */
-    section { padding: 6rem 5%; border-bottom: 1px solid var(--border); }
-    .section-tag { color: var(--accent-red); font-weight: 800; text-transform: uppercase; font-size: 0.875rem; letter-spacing: 1.5px; display: block; margin-bottom: 0.75rem; }
-    .section-title { font-size: 2.75rem; line-height: 1.2; margin-bottom: 1rem; font-weight: 800; letter-spacing: -0.5px; color: var(--text-main); text-transform: uppercase; }
-    .section-title span { color: var(--accent-blue); }
-    .section-desc { color: var(--text-muted); font-size: 1.15rem; max-width: 700px; margin-bottom: 4rem; }
-
-    /* Services Section */
-    .bg-alt-section { background-color: var(--bg-alt); }
-    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
-    .service-card { background: var(--bg-main); padding: 2.5rem 2rem; border-radius: 6px; border: 1px solid var(--border); transition: border-color 0.2s, transform 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
-    .service-card:hover { transform: translateY(-4px); border-color: var(--accent-blue); box-shadow: 0 10px 20px rgba(1,42,93,0.08); }
-    .service-card h3 { font-size: 1.25rem; margin-bottom: 1.25rem; font-weight: 800; color: var(--accent-blue); text-transform: uppercase; }
-    .service-card ul { margin-bottom: 1.5rem; }
-    .service-card ul li { color: var(--text-muted); margin-bottom: 0.75rem; font-size: 0.95rem; display: flex; align-items: flex-start; gap: 0.5rem; font-weight: 500; }
-    .service-card ul li::before { content: "✓"; color: var(--accent-red); font-weight: bold; }
-    .service-card a { color: var(--accent-red); font-weight: 700; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px; }
-    .service-card a:hover { color: var(--accent-hover); }
-
-    /* Demanding Environments Split */
-    .demanding-split { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
-    .demanding-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
-    
-    /* Gallery */
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; }
-    .gallery-item { cursor: pointer; position: relative; }
-    .gallery-image-container { position: relative; overflow: hidden; border-radius: 6px; border: 1px solid var(--border); aspect-ratio: 4/3; margin-bottom: 1.25rem; }
-    .gallery-item img { width: 100%; height: 100%; transition: transform 0.5s ease; }
-    .gallery-item:hover img { transform: scale(1.05); }
-    .action-overlay { position: absolute; inset: 0; background: rgba(1, 42, 93, 0.8); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; }
-    .gallery-item:hover .action-overlay { opacity: 1; }
-    .action-overlay span { background: var(--accent-red); color: white; padding: 0.6rem 1.25rem; border-radius: 4px; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
-    .gallery-item-title { font-weight: 800; font-size: 1.15rem; color: var(--text-main); display: flex; justify-content: space-between; align-items: center; text-transform: uppercase; }
-    .gallery-item-title span { color: var(--accent-blue); font-size: 1.2rem; }
-
-    /* Modal Gallery */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background-color: rgba(5, 7, 10, 0.98);
-      z-index: 2000;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-    }
-    .modal-wrapper { position: relative; max-width: 1000px; width: 100%; display: flex; flex-direction: column; align-items: center; }
-    .modal-img-container { width: 100%; aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; background: #000; }
-    .modal-content { max-height: 80vh; max-width: 100%; object-fit: contain; }
-    .modal-caption { margin-top: 1.5rem; font-size: 1.25rem; font-weight: 700; text-align: center; color: #fff; width: 100%; display: flex; justify-content: space-between; text-transform: uppercase; letter-spacing: 1px; }
-    .modal-counter { color: var(--accent-red); font-weight: 800; font-size: 1.1rem; }
-    .close-modal { position: absolute; top: -3.5rem; right: 0; color: #94a3b8; font-size: 2.5rem; cursor: pointer; transition: color 0.2s; }
-    .close-modal:hover { color: #fff; }
-    .modal-arrow { position: absolute; top: 45%; transform: translateY(-50%); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; font-size: 2rem; padding: 0.5rem 1rem; cursor: pointer; border-radius: 4px; transition: background 0.2s; }
-    .modal-arrow:hover { background: var(--accent-blue); }
-    .prev-arrow { left: -5rem; }
-    .next-arrow { right: -5rem; }
-
-    /* Contact Form Layout */
-    .contact-container { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; background: var(--bg-alt); padding: 4rem; border-radius: 8px; border: 1px solid var(--border); }
-    .contact-info h3 { margin-bottom: 2rem; font-size: 1.75rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; }
-    .info-row { margin-bottom: 2rem; }
-    .info-row strong { display: block; color: var(--accent-blue); margin-bottom: 0.35rem; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 800; }
-    .info-row a { font-weight: 600; color: var(--text-muted); }
-    .info-row a:hover { color: var(--accent-red); }
-    
-    .contact-form { display: grid; gap: 1.5rem; }
-    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-    .form-group { position: relative; }
-    .form-group label { display: block; color: var(--text-muted); font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px; }
-    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 1rem; background: var(--bg-main); border: 1px solid #cbd5e1; color: var(--text-main); border-radius: 4px; font-family: inherit; font-size: 0.95rem; transition: border-color 0.2s; }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent-blue); }
-    
-    /* Checkbox Group Layout */
-    .services-checkbox-title { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px; display: block; }
-    .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.5rem; }
-    .checkbox-item { display: flex; align-items: center; gap: 0.75rem; background: var(--bg-main); padding: 0.85rem 1rem; border-radius: 4px; border: 1px solid #cbd5e1; cursor: pointer; transition: background 0.2s; }
-    .checkbox-item:hover { background: rgba(1,42,93,0.03); border-color: var(--accent-blue); }
-    .checkbox-item input { width: 1.2rem; height: 1.2rem; cursor: pointer; accent-color: var(--accent-red); }
-    .checkbox-item span { font-size: 0.95rem; color: var(--text-main); font-weight: 600; }
-
-    .submit-btn { background: var(--accent-red); color: #fff; padding: 1.2rem; border: none; border-radius: 4px; font-weight: 800; cursor: pointer; font-size: 1rem; transition: background 0.2s, transform 0.2s; text-transform: uppercase; letter-spacing: 1px; }
-    .submit-btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
-
-    /* Footer */
-    footer { background: #05070a; color: #94a3b8; padding: 5rem 5% 2rem; border-top: 1px solid var(--border); }
-    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
-    .footer-brand .logo-container { margin-bottom: 1.5rem; background: transparent; padding: 0; }
-    .footer-brand p { max-width: 400px; font-size: 0.95rem; line-height: 1.6; }
-    .footer-links h5 { color: #fff; font-size: 1.1rem; margin-bottom: 1.25rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
-    .footer-links li { margin-bottom: 0.75rem; font-size: 0.95rem; }
-    .footer-links a:hover { color: var(--accent-red); }
-    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; display: flex; justify-content: space-between; font-size: 0.875rem; font-weight: 600; }
-    
-    .credit { text-align: center; padding: 1.2rem; background: #000; color: #475569; font-size: 0.8rem; border-top: 1px solid #111; text-transform: uppercase; letter-spacing: 1px;}
-    .credit a { color: #64748b; text-decoration: none; font-weight: bold; }
-    .credit a:hover { color: #fff; }
-
-    /* Responsive Adapters */
-    @media (max-width: 1024px) {
-      .prev-arrow { left: 0; top: auto; bottom: -4rem; transform: none; }
-      .next-arrow { right: 0; top: auto; bottom: -4rem; transform: none; }
-      .modal-caption { margin-bottom: 3rem; }
-    }
-    @media (max-width: 900px) {
-      .hero, .demanding-split, .contact-container { grid-template-columns: 1fr; gap: 3rem; }
-      .form-row-2, .checkbox-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-      .checkbox-grid { gap: 0.75rem; }
-      .feature-banner { grid-template-columns: 1fr 1fr; gap: 1rem; text-align: left; }
-      .feature-banner div { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); justify-content: flex-start; }
-      .hero-image { min-height: 400px; }
-      .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .contact-container { padding: 2.5rem; }
-      .hero-content h1 { font-size: 2.75rem; }
-    }
-    @media (max-width: 600px) {
-      .nav-links { display: none; }
-      .top-bar { flex-direction: column; gap: 0.5rem; text-align: center; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20260804-2">
+  <link rel="icon" href="assets/images/rapidcare-logo.webp" type="image/webp">
 </head>
 <body>
-
-  <div class="top-bar">
-    <span>📍 Serving Commercial & Industrial Clients</span>
-    <div style="display: flex; align-items: center; gap: 1.5rem;">
-      <span class="tagline-badge">Fast. Reliable. Done Right.</span>
-      <a href="tel:+16479147524">+1 (647) 914-7524</a>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Serving the Greater Toronto Area and surrounding communities</span>
+      <span><strong>Fast. Reliable. Done Right.</strong> &nbsp; <a href="tel:+16479147524">+1 (647) 914-7524</a></span>
     </div>
   </div>
 
-  <nav>
-    <a href="#" class="logo-container">
-      <img src="logo.png" alt="RapidCare Industrial Services Logo" class="logo-img">
-    </a>
-    <ul class="nav-links">
-      <li><a href="#services">Services</a></li>
-      <li><a href="#gallery">Portfolio</a></li>
-      <li><a href="#contact" class="quote-btn">Request Quote</a></li>
-    </ul>
-  </nav>
-
-  <header class="hero">
-    <div class="hero-content">
-      <h1>Industrial Repairs & <span class="blue-text">Facility</span> <span class="red-text">Services</span></h1>
-      <p>Built for warehouses, factories, and commercial sites. We deliver heavy-duty solutions ensuring your operations never miss a beat.</p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn-primary">Get a Quote Today</a>
-        <a href="tel:+16479147524" class="phone-link">Call Direct: <span>+1 (647) 914-7524</span></a>
-      </div>
-    </div>
-    <div class="hero-image"></div>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="RapidCare home">
+        <img src="assets/images/rapidcare-logo.webp" alt="RapidCare Property Services">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Open navigation" data-menu-toggle><span></span></button>
+      <ul class="nav-links" id="main-menu" data-menu>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#properties">Who We Serve</a></li>
+        <li><a href="#standards">Why RapidCare</a></li>
+        <li><a class="nav-cta" href="#contact">Request a Quote</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <div class="feature-banner">
-    <div>✓ On-Time & Dependable</div>
-    <div>✓ Safety-Focused</div>
-    <div>✓ Heavy-Duty Experience</div>
-    <div>✓ Professional Results</div>
-  </div>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="hero-kicker">Property repair and maintenance</span>
+        <h1><span class="blue">Residential.</span> Commercial. <span class="red">Industrial.</span><span class="service-line">Property Services.</span></h1>
+        <p>One dependable team for concrete repairs, painting, maintenance, renovations and facility work. RapidCare keeps properties functional, presentable and ready for what comes next.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#contact">Get a Quote Today</a>
+          <a class="button button-secondary" href="tel:+16479147524">Call +1 (647) 914-7524</a>
+        </div>
+        <div class="hero-note">
+          <span>Clear project communication</span>
+          <span>Residential to industrial scope</span>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="assets/images/hero-industrial-floor.webp" alt="Crew applying a durable floor coating inside a commercial facility" fetchpriority="high">
+        <div class="hero-badge">
+          <strong>Built to repair. Ready to respond.</strong>
+          <span>Practical property solutions with a focus on dependable execution and lasting results.</span>
+        </div>
+      </div>
+    </section>
 
-  <section id="services" class="bg-alt-section">
-    <span class="section-tag">What We Do</span>
-    <h2 class="section-title">Facility <span>Solutions</span></h2>
-    <p class="section-desc">Comprehensive maintenance, repair, and structural services engineered specifically for the demands of industrial properties.</p>
-    
-    <div class="services-grid">
-      <div class="service-card">
-        <h3>Concrete & Structural</h3>
-        <ul>
-          <li>Concrete Repair & Finishing</li>
-          <li>Structural Repairs (Non-Engineering)</li>
-          <li>Crack Sealing & Joint Repair</li>
-        </ul>
-        <a href="#contact">Schedule Repair &rarr;</a>
+    <section class="trust-strip" aria-label="RapidCare service highlights">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon">01</span><div><strong>Residential</strong><span>Repairs and improvements</span></div></div>
+        <div class="trust-item"><span class="trust-icon">02</span><div><strong>Commercial</strong><span>Property upkeep and renovations</span></div></div>
+        <div class="trust-item"><span class="trust-icon">03</span><div><strong>Industrial</strong><span>Facility and floor services</span></div></div>
+        <div class="trust-item"><span class="trust-icon">04</span><div><strong>Direct Response</strong><span>Call or request an assessment</span></div></div>
       </div>
-      <div class="service-card">
-        <h3>Industrial Coatings</h3>
-        <ul>
-          <li>Industrial Painting (Interior)</li>
-          <li>Industrial Painting (Exterior)</li>
-          <li>Surface Preparation & Coatings</li>
-        </ul>
-        <a href="#contact">Schedule Coating &rarr;</a>
-      </div>
-      <div class="service-card">
-        <h3>Facility Maintenance</h3>
-        <ul>
-          <li>Equipment Area Cleanup</li>
-          <li>General Facility Maintenance</li>
-          <li>Safety Line & Floor Marking</li>
-        </ul>
-        <a href="#contact">Schedule Maintenance &rarr;</a>
-      </div>
-      <div class="service-card">
-        <h3>Loading & Logistics</h3>
-        <ul>
-          <li>Loading Dock Repairs</li>
-          <li>Bay Door Surround Adjustments</li>
-          <li>Impact Damage Restoration</li>
-        </ul>
-        <a href="#contact">Schedule Service &rarr;</a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="environment">
-    <div class="demanding-split">
-      <div>
-        <span class="section-tag">Industrial Grade</span>
-        <h2 class="section-title">Built For <span>Demanding</span> Environments</h2>
-        <p class="section-desc" style="margin-bottom: 2rem;">We understand that downtime costs money. RapidCare works efficiently with minimal disruption to your daily operations, ensuring your facility remains safe, compliant, and structurally sound.</p>
-        
-        <div style="margin-top: 2rem; display: grid; gap: 1.5rem;">
-          <div style="display:flex; gap:1.25rem; align-items:flex-start;">
-            <span style="background:var(--accent-blue); color:#fff; font-weight:700; border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">1</span>
-            <p style="color:var(--text-muted); font-size:1rem; line-height:1.5;"><strong style="color:var(--text-main); display:block; margin-bottom:0.25rem; text-transform:uppercase;">Minimal Disruption</strong> We schedule and execute workflows around your production shifts to keep your factory floor moving.</p>
-          </div>
-          <div style="display:flex; gap:1.25rem; align-items:flex-start;">
-            <span style="background:var(--accent-red); color:#fff; font-weight:700; border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">2</span>
-            <p style="color:var(--text-muted); font-size:1rem; line-height:1.5;"><strong style="color:var(--text-main); display:block; margin-bottom:0.25rem; text-transform:uppercase;">Heavy-Duty Results</strong> Using industrial-grade epoxies, structural concrete mixes, and high-traffic coatings designed to endure.</p>
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">What we do</p><h2>Complete property <span>repair and maintenance</span></h2></div>
+          <p class="section-lead">A broad service mix gives homeowners, businesses and facility managers one dependable contact for repairs, upkeep and property improvements.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card"><span class="service-number">01</span><h3>Concrete & Structural Repairs</h3><ul><li>Concrete repair and finishing</li><li>Crack and joint repair</li><li>Non-engineered structural repairs</li></ul><a href="#contact">Request this service →</a></article>
+          <article class="service-card"><span class="service-number">02</span><h3>Painting & Surface Coatings</h3><ul><li>Interior and exterior painting</li><li>Industrial floor coatings</li><li>Surface preparation and finishing</li></ul><a href="#contact">Request this service →</a></article>
+          <article class="service-card"><span class="service-number">03</span><h3>Property & Facility Maintenance</h3><ul><li>General repairs and upkeep</li><li>Equipment-area cleanup</li><li>Safety lines and floor marking</li></ul><a href="#contact">Request this service →</a></article>
+          <article class="service-card"><span class="service-number">04</span><h3>Renovations & Damage Repair</h3><ul><li>Interior repair and refreshes</li><li>Loading dock and impact damage</li><li>Small to mid-sized renovations</li></ul><a href="#contact">Request this service →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <div class="split-media">
+          <img src="assets/images/warehouse-services.webp" alt="Organized commercial warehouse requiring ongoing facility maintenance" loading="lazy">
+          <div class="media-label"><strong>Property work without unnecessary disruption</strong><span>Planning, communication and execution structured around the site.</span></div>
+        </div>
+        <div class="split-copy">
+          <p class="eyebrow">How RapidCare works</p>
+          <h2>Built for demanding <span>properties</span></h2>
+          <p>Whether the job is inside a home, commercial property or active facility, the goal is the same: understand the scope, protect the surrounding area and complete the work with minimal friction.</p>
+          <div class="expectations">
+            <article class="expectation"><b>1</b><div><h3>Assess the actual problem</h3><p>Start with the condition, access, timeline and operating requirements instead of forcing a generic solution.</p></div></article>
+            <article class="expectation"><b>2</b><div><h3>Plan around the property</h3><p>Sequence the work to reduce disruption and keep the owner or manager informed.</p></div></article>
+            <article class="expectation"><b>3</b><div><h3>Finish cleanly</h3><p>Complete the requested work, review the result and leave the area ready for normal use.</p></div></article>
           </div>
         </div>
       </div>
+    </section>
 
-      <div>
-        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80" alt="Industrial Docking Bay" class="demanding-img">
-      </div>
-    </div>
-  </section>
-
-  <section id="gallery" class="bg-alt-section">
-    <span class="section-tag">Our Work</span>
-    <h2 class="section-title">Industrial and Residential <span>Project</span> Archives</h2>
-    <p class="section-desc">Select any project category below to view our comprehensive image archives.</p>
-    
-    <div class="gallery-grid">
-      <div class="gallery-item" 
-           data-title="Concrete & Structural Repairs" 
-           data-images="https://conconow.wordpress.com/wp-content/uploads/2018/11/concrete-finishing-techniques-conco.jpeg,https://www.nox-crete.com/wp-content/uploads/2024/06/Stage-1-2.jpg,https://www.nox-crete.com/wp-content/uploads/2024/06/Stage-1-Patio-Finishing-2024.jpg,https://www.architecturelab.net/wp-content/uploads/2022/05/Image7-768x1024.jpg,https://lirp.cdn-website.com/2b1c80cf/dms3rep/multi/opt/F372B217-F517-4ACA-AF72-C5835508901C_1_201_a-1920w.jpeg">
-        <div class="gallery-image-container">
-          <img src="https://miro.medium.com/v2/resize:fit:720/format:webp/0*fAPzlN9umyKI5Iza.jpg" alt="Concrete Repairs">
-          <div class="action-overlay"><span>View 5 Images</span></div>
-        </div>
-        <div class="gallery-item-title">Concrete & Floors <span>&rarr;</span></div>
-      </div>
-
-      <div class="gallery-item" 
-           data-title="Industrial Painting & Coatings" 
-           data-images="https://phillipshomeimprovements.com/wp-content/uploads/2024/01/exterior-painting-before-after-divided-white-two-stories-red-door-dallas-tx-image.webp,https://chravedavispainting.com/wp-content/uploads/2025/10/Interior-painting-before-after-768x768.jpg,https://enviro-painting.com/wp-content/uploads/2025/07/Interior-Painting-1.jpg,https://enviro-painting.com/wp-content/uploads/2025/07/Interior-Painting-2.jpg,https://enviro-painting.com/wp-content/uploads/2023/04/ext_painting_after-2048x1366.jpg">
-        <div class="gallery-image-container">
-          <img src="https://chravedavispainting.com/wp-content/uploads/2025/10/project-gallery-before-and-after-10-768x768.jpg" alt="Industrial Painting">
-          <div class="action-overlay"><span>View 5 Images</span></div>
-        </div>
-        <div class="gallery-item-title">Painting & Coatings <span>&rarr;</span></div>
-      </div>
-
-      <div class="gallery-item" 
-           data-title="Loading Docks & Logistics Areas" 
-           data-images="https://www.banksindustrial.com/hs-fs/hubfs/Concrete/loading%20dock%20repair/loading-dock-concrete-repair-hero-1-1200.webp?width=1200&height=436&name=loading-dock-concrete-repair-hero-1-1200.webp,https://ri-repair.com/wp-content/uploads/2019/04/ri-repair-epoxy-floor-038--768x555.jpg,https://ri-repair.com/wp-content/uploads/2019/04/ri-repair-epoxy-floor-037--768x555.jpg,https://ri-repair.com/wp-content/uploads/2022/01/warehouse-epoxy-floor-repair-ribefore-768x555.jpg,https://ri-repair.com/wp-content/uploads/2022/01/warehouse-epoxy-floor-repair-ri-after-768x555.jpg">
-        <div class="gallery-image-container">
-          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80" alt="Loading Docks">
-          <div class="action-overlay"><span>View 5 Images</span></div>
-        </div>
-        <div class="gallery-item-title">Loading Docks <span>&rarr;</span></div>
-      </div>
-
-      
-    </div>
-  </section>
-
-  <div id="gallery-modal" class="modal">
-    <div class="modal-wrapper">
-      <span class="close-modal" id="modal-close">&times;</span>
-      <button class="modal-arrow prev-arrow" id="modal-prev">&#10094;</button>
-      
-      <div class="modal-img-container">
-        <img id="modal-target-img" class="modal-content" src="" alt="Active Presentation View">
-      </div>
-      
-      <div class="modal-caption">
-        <span id="modal-title-text">Project Category</span>
-        <span class="modal-counter" id="modal-counter-text">1 / 5</span>
-      </div>
-      
-      <button class="modal-arrow next-arrow" id="modal-next">&#10095;</button>
-    </div>
-  </div>
-
-  <section id="contact">
-    <div class="contact-container">
-      <div>
-        <span class="section-tag">Partner With Us</span>
-        <h2 class="section-title">Request an <span>Industrial</span> Quote</h2>
-        <p class="section-desc" style="margin-bottom: 2rem;">Provide your facility details below. A field manager will evaluate your submission and contact you promptly to arrange an on-site assessment.</p>
-
-        <div class="contact-info">
-          <div class="info-row">
-            <strong>Phone / Direct SMS</strong>
-            <a href="tel:+16479147524" style="font-size: 1.35rem; font-weight: 800; color: var(--text-main);">+1 (647) 914-7524</a>
-          </div>
-          <div class="info-row">
-            <strong>Inquiries</strong>
-            <a href="mailto:info@rapidcare.ca">info@rapidcare.ca</a>
-          </div>
-          <div class="info-row">
-            <strong>Service Area</strong>
-            Serving the Greater Toronto Area & Surrounding Zones
-          </div>
+    <section class="section section-alt" id="properties">
+      <div class="container">
+        <div class="section-heading narrow"><p class="eyebrow">Who we serve</p><h2>One service company. <span>Three property environments.</span></h2><p class="section-lead">From homes and rental properties to active commercial sites and industrial facilities, RapidCare adapts the work plan to the property.</p></div>
+        <div class="market-grid">
+          <article class="market-card"><img src="assets/images/residential-roof.webp" alt="Residential property repair work" loading="lazy"><div class="market-card-content"><span>Residential</span><h3>Repairs and improvements</h3><p>Interior and exterior work for homeowners, landlords and residential property managers.</p></div></article>
+          <article class="market-card"><img src="assets/images/residential-painting.webp" alt="Commercial and residential painting crew" loading="lazy"><div class="market-card-content"><span>Commercial</span><h3>Upkeep and renovation</h3><p>Painting, repairs, maintenance and refresh projects for active business properties.</p></div></article>
+          <article class="market-card"><img src="assets/images/hero-industrial-floor.webp" alt="Industrial floor coating work" loading="lazy"><div class="market-card-content"><span>Industrial</span><h3>Facility-grade work</h3><p>Concrete, coatings, floor marking, dock repairs and ongoing facility maintenance.</p></div></article>
         </div>
       </div>
+    </section>
 
-      <div>
-        <!-- UPDATED: Added an id="commercial-form" to hook into JS -->
-        <form class="contact-form" id="commercial-form" action="https://api.web3forms.com/submit" method="POST">
-
-          <input type="hidden" name="access_key" value="abcd8e8a-3db5-4661-8a2d-46ae042c6934">
-
-          <!-- ADDED: Success Message Box (Hidden by default) -->
-          <div id="form-success-msg" class="success-flash-box" style="display: none;">
-            <h3>✓ Form Submitted!</h3>
-            <p>Redirecting you back to home...</p>
+    <section class="section" id="standards">
+      <div class="container commitments">
+        <div class="commitment-main">
+          <p class="eyebrow">Trust is earned on every project</p>
+          <h2>Professional property care you can count on</h2>
+          <p>RapidCare builds its reputation through responsiveness, straightforward communication and dependable work. Ask about comparable projects, service expectations and available references before work begins.</p>
+          <div class="commitment-list">
+            <div><strong>Clear scope</strong><span>Confirm the work before starting.</span></div>
+            <div><strong>Responsive contact</strong><span>Direct phone and request form.</span></div>
+            <div><strong>Property-aware planning</strong><span>Work around access and operations.</span></div>
+            <div><strong>References on request</strong><span>Project references can be provided directly.</span></div>
           </div>
+        </div>
+        <aside class="reference-card">
+          <div><div class="quote-mark">✓</div><h3>Project references available</h3><p>Need additional confidence before moving forward? Ask RapidCare about relevant experience, comparable work and available client references.</p></div>
+          <small>Verified customer reviews can be added here as the RapidCare profile grows.</small>
+        </aside>
+      </div>
+    </section>
 
-          <div class="form-row-2">
-            <div class="form-group">
-              <label>Contact Name *</label>
-              <input type="text" name="name" required placeholder="John Doe">
-            </div>
-            <div class="form-group">
-              <label>Company Name(optional)</label>
-              <input type="text" name="company" placeholder="Warehouse Logistics Inc.">
-            </div>
+    <section class="section section-alt" id="contact">
+      <div class="container contact-wrap">
+        <div class="contact-copy">
+          <p class="eyebrow">Request an assessment</p>
+          <h2>Tell us what the property needs</h2>
+          <p>Share the key property and project details. RapidCare will follow up to confirm the scope and discuss the practical next step.</p>
+          <div class="contact-list">
+            <div><span>Phone / SMS</span><a href="tel:+16479147524">+1 (647) 914-7524</a></div>
+            <div><span>Service area</span><strong>Greater Toronto Area & surrounding zones</strong></div>
           </div>
+        </div>
 
-          <div class="form-row-2">
-            <div class="form-group">
-              <label>Phone Number *</label>
-              <input type="tel" name="phone" required placeholder="+1 (416) 555-0199">
-            </div>
-            <div class="form-group">
-              <label>Address *</label>
-              <input type="text" name="address" required placeholder="Street, City">
-            </div>
+        <form class="contact-form" action="#" method="post" data-ajax-form data-formsubmit-form>
+          <input type="hidden" name="_subject" value="New RapidCare website quote request">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="form_source" value="main_website">
+          <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-grid">
+            <div class="field"><label for="name">Name *</label><input id="name" name="name" autocomplete="name" required placeholder="Your name"></div>
+            <div class="field"><label for="company">Company / property</label><input id="company" name="company" autocomplete="organization" placeholder="Optional"></div>
           </div>
-
-          <div>
-            <span class="services-checkbox-title">Select Required Services *</span>
-            <div class="checkbox-grid">
-              <label class="checkbox-item">
-                <input type="checkbox" name="service_interest[]" value="Concrete">
-                <span>Concrete Repair & Finishing</span>
-              </label>
-              <label class="checkbox-item">
-                <input type="checkbox" name="service_interest[]" value="Painting">
-                <span>Painting</span>
-              </label>
-              <label class="checkbox-item">
-                <input type="checkbox" name="service_interest[]" value="Cleanup">
-                <span>Equipment / Area Cleanup</span>
-              </label>
-              <label class="checkbox-item">
-                <input type="checkbox" name="service_interest[]" value="Docks">
-                <span>Loading Dock Repairs</span>
-              </label>
-              <label class="checkbox-item">
-                <input type="checkbox" name="service_interest[]" value="Structural">
-                <span>Structural Repairs</span>
-              </label>
-              <label class="checkbox-item">
-                <input type="checkbox" name="service_interest[]" value="Maintenance">
-                <span>Facility Maintenance</span>
-              </label>
-            </div>
+          <div class="form-grid">
+            <div class="field"><label for="phone">Phone *</label><input id="phone" type="tel" name="phone" autocomplete="tel" required placeholder="(416) 555-0123"></div>
+            <div class="field"><label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email" placeholder="you@example.com"></div>
           </div>
-
-          <div class="form-group">
-            <label>Project Scope & Requirements *</label>
-            <textarea name="message" rows="4" required placeholder="Please describe the work required, square footage, and operating hours..."></textarea>
+          <div class="form-grid">
+            <div class="field"><label for="property-type">Property type *</label><select id="property-type" name="property_type" required><option value="">Select one</option><option>Residential</option><option>Commercial</option><option>Industrial</option><option>Other</option></select></div>
+            <div class="field"><label for="timeline">Preferred timeline</label><select id="timeline" name="timeline"><option>As soon as possible</option><option>Within 2 weeks</option><option>Within 30 days</option><option>Planning / estimating</option></select></div>
           </div>
-
-          <button type="submit" class="submit-btn" id="submit-btn-text">Submit Service Request &rarr;</button>
+          <div><span class="group-label">Services needed *</span><div class="choice-grid" role="group" aria-label="Services needed">
+            <label class="choice"><input type="checkbox" name="service_interest[]" value="Concrete and structural">Concrete & structural</label>
+            <label class="choice"><input type="checkbox" name="service_interest[]" value="Painting and coatings">Painting & coatings</label>
+            <label class="choice"><input type="checkbox" name="service_interest[]" value="Property maintenance">Property maintenance</label>
+            <label class="choice"><input type="checkbox" name="service_interest[]" value="Renovations and damage repair">Renovations / damage repair</label>
+          </div></div>
+          <div class="field"><label for="address">Property location *</label><input id="address" name="address" autocomplete="street-address" required placeholder="Street and city"></div>
+          <div class="field"><label for="message">What needs to be done? *</label><textarea id="message" name="message" required placeholder="Describe the repair, maintenance or renovation work."></textarea></div>
+          <p class="form-note">By submitting, you agree to be contacted about this request. No mailing-list signup.</p>
+          <div class="submit-row"><button class="button button-primary" type="submit">Send Quote Request</button><div class="form-status" role="status" aria-live="polite" data-form-status></div></div>
         </form>
       </div>
-    </div>
-  </section>
-  <!-- ADDED: Simple embedded CSS for the success styling -->
-  <style>
-    .success-flash-box {
-      background-color: #d4edda;
-      color: #155724;
-      border: 1px solid #c3e6cb;
-      padding: 1.25rem;
-      border-radius: 6px;
-      margin-bottom: 1.5rem;
-      text-align: center;
-      font-family: sans-serif;
-      animation: fadeIn 0.3s ease-in-out;
-    }
-    .success-flash-box h3 { margin: 0 0 0.25rem 0; font-size: 1.2rem; }
-    .success-flash-box p { margin: 0; font-size: 0.95rem; opacity: 0.85; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
+    </section>
+  </main>
 
-  <footer>
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="#" class="logo-container" style="margin-bottom:1.5rem;">
-          <img src="logo.png" alt="RapidCare Logo" class="logo-img">
-        </a>
-        <p>Built for demanding environments. We provide elite facility maintenance, heavy-duty concrete repair, and industrial painting with minimal operational disruption.</p>
-      </div>
-      <div class="footer-links">
-        <h5>Industrial Services</h5>
-        <ul>
-          <li><a href="#services">Concrete Repair & Finishing</a></li>
-          <li><a href="#services">Industrial Painting</a></li>
-          <li><a href="#services">Loading Dock Repairs</a></li>
-          <li><a href="#services">Equipment Area Cleanup</a></li>
-        </ul>
-      </div>
-      <div class="footer-links">
-        <h5>Contact Information</h5>
-        <ul>
-          <li><strong style="color:#fff;">+1 (647) 914-7524</strong></li>
-          <li><a href="mailto:info@rapidcare.ca">info@rapidcare.ca</a></li>
-          <li><a href="#contact">Request Assessment</a></li>
-        </ul>
-      </div>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><img src="assets/images/rapidcare-logo.webp" alt="RapidCare"><p>Residential, commercial and industrial property repair, maintenance and renovation services across the Greater Toronto Area.</p></div>
+      <div class="footer-col"><h3>Services</h3><ul><li><a href="#services">Concrete repairs</a></li><li><a href="#services">Painting and coatings</a></li><li><a href="#services">Facility maintenance</a></li><li><a href="#services">Renovations</a></li></ul></div>
+      <div class="footer-col"><h3>Contact</h3><ul><li><a href="tel:+16479147524">+1 (647) 914-7524</a></li><li><a href="#contact">Request a quote</a></li></ul></div>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 RapidCare Industrial Services. All Rights Reserved.</span>
-      <span style="color:var(--accent-red); font-weight:800;">Fast. Reliable. Done Right.</span>
-    </div>
+    <div class="container footer-bottom"><span>© 2026 RapidCare Property Services. All rights reserved.</span><strong>Fast. Reliable. Done Right.</strong></div>
   </footer>
-
-  <div class="credit">
-    Powered by <a href="#" target="_blank" rel="noopener">Timeless Ventures</a>
-  </div>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-
-      /* ADDED: Web3Forms AJAX Submission Module */
-      const form = document.getElementById('commercial-form');
-      const successMsg = document.getElementById('form-success-msg');
-      const submitBtn = document.getElementById('submit-btn-text');
-
-      form.addEventListener('submit', function(e) {
-        e.preventDefault(); // Prevents page reload/redirect
-
-        // Visual feedback for submission state
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Sending Request...";
-
-        const formData = new FormData(form);
-        const object = Object.fromEntries(formData);
-        const json = JSON.stringify(object);
-
-        fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: json
-        })
-                .then(async (response) => {
-                  let res = await response.json();
-                  if (response.status == 200) {
-                    // Show the success flash banner
-                    successMsg.style.display = 'block';
-                    form.reset(); // Clear form inputs
-
-                    // Redirect to homepage ("/") after 2.5 seconds
-                    setTimeout(() => {
-                      window.location.href = "/";
-                    }, 2500);
-                  } else {
-                    // Fallback if Web3forms returns an error
-                    alert(res.message || "Something went wrong. Please try again.");
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = "Submit Service Request →";
-                  }
-                })
-                .catch(error => {
-                  console.error(error);
-                  alert("Form submission failed. Check your network connection.");
-                  submitBtn.disabled = false;
-                  submitBtn.textContent = "Submit Service Request →";
-                });
-      });
-
-
-      /* Existing Gallery / Lightbox Control Module */
-      const galleryItems = document.querySelectorAll('.gallery-item');
-      const modal = document.getElementById('gallery-modal');
-      const modalImg = document.getElementById('modal-target-img');
-      const modalTitle = document.getElementById('modal-title-text');
-      const modalCounter = document.getElementById('modal-counter-text');
-
-      const prevBtn = document.getElementById('modal-prev');
-      const nextBtn = document.getElementById('modal-next');
-      const closeBtn = document.getElementById('modal-close');
-
-      let imageArray = [];
-      let activeIndex = 0;
-
-      galleryItems.forEach(item => {
-        item.addEventListener('click', () => {
-          const rawImagesString = item.getAttribute('data-images');
-          const title = item.getAttribute('data-title');
-
-          imageArray = rawImagesString.split(',');
-          activeIndex = 0;
-
-          modalTitle.textContent = title;
-          renderModalImage();
-
-          modal.style.display = 'flex';
-          document.body.style.overflow = 'hidden';
-        });
-      });
-
-      function renderModalImage() {
-        modalImg.src = imageArray[activeIndex];
-        modalCounter.textContent = `${activeIndex + 1} / ${imageArray.length}`;
-      }
-
-      function navigateNext() {
-        activeIndex = (activeIndex + 1) % imageArray.length;
-        renderModalImage();
-      }
-
-      function navigatePrev() {
-        activeIndex = (activeIndex - 1 + imageArray.length) % imageArray.length;
-        renderModalImage();
-      }
-
-      function shutdownModal() {
-        modal.style.display = 'none';
-        document.body.style.overflow = '';
-        modalImg.src = '';
-      }
-
-      nextBtn.addEventListener('click', (e) => { e.stopPropagation(); navigateNext(); });
-      prevBtn.addEventListener('click', (e) => { e.stopPropagation(); navigatePrev(); });
-      closeBtn.addEventListener('click', shutdownModal);
-
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal || e.target.classList.contains('modal-wrapper') || e.target.classList.contains('modal-img-container')) {
-          shutdownModal();
-        }
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (modal.style.display === 'flex') {
-          if (e.key === 'Escape') shutdownModal();
-          if (e.key === 'ArrowRight') navigateNext();
-          if (e.key === 'ArrowLeft') navigatePrev();
-        }
-      });
-    });
-  </script>
-
+  <div class="powered">Powered by <a href="https://timelessventures.ca" target="_blank" rel="noopener">Timeless Ventures</a></div>
+  <a class="mobile-call" href="tel:+16479147524">Call RapidCare</a>
+  <script src="assets/js/site.js?v=20260804-4" defer></script>
 </body>
 </html>

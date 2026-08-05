@@ -1,0 +1,12 @@
+RapidCare changed files
+
+Previous layout fixes:
+- index.html
+- assets/css/styles.css
+
+New multi-step ad form:
+- ad.html
+- assets/css/styles.css
+- assets/js/site.js
+
+Replace these files in the existing project while preserving the included folder structure.
