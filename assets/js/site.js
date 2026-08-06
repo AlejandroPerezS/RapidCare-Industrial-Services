@@ -111,19 +111,47 @@
     showStep(0);
   });
 
-  document.querySelectorAll('form[data-ajax-form]').forEach(form => {
+  const setHiddenValue = (form, name, value) => {
+    let input = form.querySelector(`input[type="hidden"][name="${name}"]`);
+    if (!input) {
+      input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = name;
+      form.appendChild(input);
+    }
+    input.value = value;
+  };
+
+  document.querySelectorAll('form[data-formsubmit-form]').forEach(form => {
     const status = form.querySelector('[data-form-status]');
     const submit = form.querySelector('button[type="submit"]');
     const originalText = submit ? submit.textContent : '';
-
     const urlParams = new URLSearchParams(window.location.search);
-    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(key => {
+
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(key => {
       const field = form.querySelector(`[name="${key}"]`);
       if (field) field.value = urlParams.get(key) || '';
     });
 
-    form.addEventListener('submit', async event => {
+    if (urlParams.get('submitted') === '1') {
+      form.reset();
+      if (typeof form._showMultiStepSuccess === 'function') {
+        form._showMultiStepSuccess();
+      } else if (status) {
+        status.className = 'form-status success';
+        status.textContent = 'Request received. RapidCare will contact you shortly.';
+      }
+
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete('submitted');
+      window.history.replaceState({}, '', cleanUrl.toString());
+    }
+
+    form.addEventListener('submit', event => {
       event.preventDefault();
+
+      if (form.dataset.submitting === 'true') return;
+
       if (status) {
         status.className = 'form-status';
         status.textContent = '';
@@ -139,70 +167,60 @@
         return;
       }
 
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const honey = form.querySelector('[name="_honey"]');
+      if (honey && honey.value) return;
+
+      if (window.location.protocol === 'file:') {
+        if (status) {
+          status.classList.add('error');
+          status.textContent = 'This form must be used through the live website or localhost, not by opening the HTML file directly.';
+        }
+        return;
+      }
+
+      const recipient = ['Uriahhrs', 'gmail.com'].join('@');
+      const currentUrl = new URL(window.location.href);
+      currentUrl.searchParams.delete('submitted');
+
+      const returnUrl = new URL(currentUrl.toString());
+      returnUrl.searchParams.set('submitted', '1');
+      if (form.closest('#contact')) returnUrl.hash = 'contact';
+
+      setHiddenValue(form, '_next', returnUrl.toString());
+      setHiddenValue(form, '_url', currentUrl.toString());
+
+      const email = form.querySelector('input[name="email"]');
+      if (email && email.value.trim()) {
+        setHiddenValue(form, '_replyto', email.value.trim());
+      }
+
+      // Use FormSubmit's standard browser POST instead of AJAX. This avoids
+      // cross-origin fetch failures and lets FormSubmit display activation or
+      // spam checks when required.
+      form.action = `https://formsubmit.co/${recipient}`;
+      form.method = 'POST';
+      form.dataset.submitting = 'true';
+
       if (submit) {
         submit.disabled = true;
         submit.textContent = 'Sending…';
       }
 
-      try {
-        const formData = new FormData(form);
-        const payload = {};
+      HTMLFormElement.prototype.submit.call(form);
 
-        for (const [key, value] of formData.entries()) {
-          if (key === '_honey' && value) return;
-          if (key in payload) {
-            payload[key] = Array.isArray(payload[key])
-              ? [...payload[key], value]
-              : [payload[key], value];
-          } else {
-            payload[key] = value;
-          }
-        }
-
-        Object.keys(payload).forEach(key => {
-          if (Array.isArray(payload[key])) payload[key] = payload[key].join(', ');
-        });
-
-        // Kept out of the visible page. A static site cannot completely conceal
-        // a form destination from someone inspecting its JavaScript source.
-        const recipient = ['Uriahhrs', 'gmail.com'].join('@');
-        const endpoint = `https://formsubmit.co/ajax/${recipient}`;
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-        const result = await response.json().catch(() => ({}));
-        const submissionFailed =
-          !response.ok ||
-          result.success === false ||
-          result.success === 'false';
-
-        if (submissionFailed) {
-          throw new Error(result.message || 'Unable to submit the form.');
-        }
-
-        form.reset();
-        if (typeof form._showMultiStepSuccess === 'function') {
-          form._showMultiStepSuccess();
-        } else if (status) {
-          status.classList.add('success');
-          status.textContent = 'Request received. RapidCare will contact you shortly.';
-        }
-      } catch (error) {
-        if (status) {
-          status.classList.add('error');
-          status.textContent = 'The form could not be sent. Call +1 (647) 914-7524 instead.';
-        }
-      } finally {
+      // Restores the button if navigation is interrupted by the browser.
+      window.setTimeout(() => {
+        form.dataset.submitting = 'false';
         if (submit) {
           submit.disabled = false;
           submit.textContent = originalText;
         }
-      }
+      }, 8000);
     });
   });
 })();
